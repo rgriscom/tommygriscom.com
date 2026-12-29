@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+const jobs = [
+  ['Manager, AI Evaluation', 'WRITER', 'October 2025 to present', ['Lead the AI Evaluation team: priorities, code review and the evaluation platform’s release process.', 'Co-develop and operate the internal LLM evaluation platform (Python, FastAPI, PostgreSQL, Redis, Next.js) used across product teams.', 'Introduced evaluator calibration, testing LLM judges against human judgments before their scores are relied on.', 'Own the CI evaluation suites for agent changes and new models, including multi-turn tests and multi-model comparison.', 'Created autonomous, persona-driven QA agents that use the product in a real browser and file defects with evidence.', 'Run the platform on Kubernetes with monitoring, alerting and service-level objectives.']],
+  ['Prompt Engineer', 'WRITER', 'February 2024 to October 2025', ['Designed, built and maintained LLM applications for more than 20 enterprise customers in healthcare, insurance, finance, consulting and consumer goods.', 'Built medical-record summarization and claims analysis with checks that keep quotations faithful to the source.', 'Built shared libraries for structured output and response validation, and added testing, alerting and error logging.']],
+  ['Software Engineer', 'Qualtrics', 'January 2022 to February 2024', ['Trained, evaluated and deployed more than a dozen custom language models for speech recognition.', 'Designed custom metrics for model evaluation.', 'Worked with product managers and cloud engineers to deploy speech recognition engines as containerized microservices.']],
+  ['Automatic Speech Recognition Engineer', 'Clarabridge', 'September 2021 to February 2022', []],
+  ['Postdoctoral Research Fellow', 'Leiden University', 'September 2019 to September 2021', ['Managed the Hadza language documentation project (ELDP IPF0304) and trained five research teams.', 'Curated an open access dataset with hundreds of hours of recordings.', 'Taught a course in linguistic fieldwork technology.']],
+  ['Graduate Teaching Fellow', 'University of Oregon', 'September 2012 to September 2019', ['Managed the Asimjeeg Datooga documentation project (ELDP IGS0229).', 'Taught linguistics courses including English Grammar, Functional Syntax, and Language and Power.']],
+] as [string, string, string, string[]][];
+---
+<Base title="CV" description="CV of Tommy Griscom: AI evaluation, LLM applications, speech recognition and linguistics.">
+<section class="band page"><div class="in">
+<h1>CV</h1>
+<p class="lead">Richard “Tommy” Griscom, Urbana, Illinois. AI evaluation lead and linguist.</p>
+<h2 class="s">Experience</h2>
+{jobs.map(([t, c, d, b]) => <div class="cols"><div><h3>{t}</h3><div>{c}</div><div class="d">{d}</div></div><div>{b.length > 0 && <ul>{b.map((x) => <li>{x}</li>)}</ul>}</div></div>)}
+<h2 class="s">Education</h2>
+<div class="cols"><div><h3>PhD, Linguistics</h3><div>University of Oregon</div><div class="d">2019</div></div><div><p>Dissertation: Topics in Asimjeeg Datooga Verbal Morphosyntax.</p></div></div>
+<div class="cols"><div><h3>BA</h3><div>University of Oregon</div><div class="d">2011</div></div><div></div></div>
+<h2 class="s">Skills</h2>
+<div class="cols"><h3>AI evaluation</h3><p>LLM judge design and calibration, human review rubrics, benchmark and dataset design, agent and multi-turn evaluation, release gating</p></div>
+<div class="cols"><h3>Engineering</h3><p>Python, FastAPI, PostgreSQL, Redis, TypeScript, Next.js, Docker, Kubernetes, GitHub Actions, Prometheus, OpenTelemetry</p></div>
+<div class="cols"><h3>Language</h3><p>Speech recognition, phonetics and phonology, morphosyntax, annotation, corpus building, field methods</p></div>
+<p class="noprint pub"><a href="/research/">Publications and talks</a></p>
+</div></section></Base>
+<style>.s{margin:1.5em 0 .6em}.d{color:var(--soft)}ul{margin:0;padding-left:1.1em}li{margin-bottom:.45em;max-width:66ch}.pub{margin-top:24px}</style>

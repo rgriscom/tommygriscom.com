@@ -1,0 +1,58 @@
+---
+// A spoken question, annotated in tiers. Illustration only: the waveform is generated, not recorded.
+type Seg = [string, number, 'v' | 'f' | 'n' | 's', number];
+const words: { w: string; segs: Seg[] }[] = [
+  { w: 'Is', segs: [['ɪ', 75, 'v', .62], ['z', 65, 'f', .24]] },
+  { w: 'it', segs: [['ɪ', 65, 'v', .5], ['t', 60, 's', .12]] },
+  { w: 'good', segs: [['ɡ', 60, 's', .2], ['ʊ', 100, 'v', .86], ['d', 50, 's', .22]] },
+  { w: 'enough', segs: [['ɪ', 55, 'v', .46], ['n', 65, 'n', .36], ['ʌ', 125, 'v', 1], ['f', 85, 'f', .16]] },
+  { w: 'to', segs: [['t', 65, 's', .3], ['ə', 60, 'v', .42]] },
+  { w: 'ship?', segs: [['ʃ', 130, 'f', .34], ['ɪ', 105, 'v', .8], ['p', 95, 's', .1]] },
+];
+const all = words.flatMap((w) => w.segs);
+const total = all.reduce((a, s) => a + s[1], 0);
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const W = 1200, H = 200, n = 400;
+let bars = '';
+for (let i = 0; i < n; i++) {
+  const t = ((i + .5) / n) * total; let a = 0, s = all[0];
+  for (s of all) { if (t < a + s[1]) break; a += s[1]; }
+  const x = (t - a) / s[1], bell = Math.sin(Math.PI * Math.min(Math.max(x, .03), .97)) ** .55;
+  const env = s[2] === 's' ? (x < .55 ? .03 : s[3] * (1.3 - x)) : s[3] * bell;
+  const j = s[2] === 'f' ? .45 + .55 * rnd() : .55 + .45 * Math.abs(Math.sin(i * 1.18)) * (.75 + .25 * rnd());
+  const h = Math.max(1.2, env * j * H * .47), px = ((i + .5) / n * W).toFixed(1);
+  bars += `M${px} ${(H / 2 - h).toFixed(1)}V${(H / 2 + h * (.8 + .2 * rnd())).toFixed(1)}`;
+}
+const pct = (v: number) => `${(v / total * 100).toFixed(3)}%`;
+const cols = words.map((w) => pct(w.segs.reduce((a, s) => a + s[1], 0))).join(' ');
+const scols = all.map((s) => pct(s[1])).join(' ');
+---
+<figure>
+<div class="fig" role="img" aria-label="The spoken question 'Is it good enough to ship?' drawn as a sound wave, divided into words and speech sounds. Below it, a human answers 'Not yet' and an LLM judge answers 'Yes'.">
+<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+<path d={bars} class="wave" /><path d="M8 118C70 104 110 112 170 124S300 96 372 92 470 128 540 118 660 104 720 124 850 142 905 134 1010 96 1075 58 1130 30 1150 24" class="pitch" />
+</svg>
+<div class="tier words" style={`grid-template-columns:${cols}`}>{words.map((w) => <span>{w.w}</span>)}</div>
+<div class="tier ipa" style={`grid-template-columns:${scols}`}>{all.map((s) => <span>{s[0]}</span>)}</div>
+<div class="verdicts"><p class="h"><b>Human</b> Not yet</p><p class="j"><b>LLM judge</b> Yes</p></div>
+</div>
+<figcaption class="in">An illustration of the problem: one question, marked up the way linguists annotate speech, with two answers that disagree.</figcaption>
+</figure>
+<style>
+figure{margin:0}
+.fig{color:var(--ink)}
+svg{display:block;width:100%;height:clamp(120px,17vw,220px)}
+.wave{stroke:var(--ink);stroke-width:1.7;fill:none;vector-effect:non-scaling-stroke}
+.pitch{stroke:var(--blue);stroke-width:4;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tier{display:grid;border-top:1px solid var(--ink)}
+.tier span{text-align:center;border-left:1px solid var(--ink);padding:7px 0;overflow:visible;white-space:nowrap}
+.tier span:first-child{border-left:0}
+.words{font:700 clamp(15px,2.3vw,28px)/1.2 var(--serif)}
+.ipa{font:400 clamp(16px,2vw,25px)/1.2 var(--serif)}
+.verdicts{display:grid;grid-template-columns:1fr 1fr}
+.verdicts p{margin:0;max-width:none;padding:14px max(5vw,18px);font:700 clamp(21px,2.6vw,32px)/1.2 var(--serif)}
+.verdicts b{display:block;font:600 16px/1.4 var(--sans)}
+.h{background:light-dark(#17141f,#f4eef3);color:light-dark(#fff,#17141f)}.j{background:var(--field);color:#fff}
+@media(max-width:600px){.wave{stroke-width:.7}.pitch{stroke-width:3}}
+figcaption{font-size:15px;color:var(--soft);padding:12px max(5vw,18px) 0;max-width:none}
+</style>

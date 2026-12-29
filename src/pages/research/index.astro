@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Refs from '../../components/Refs.astro';
+import { publications, resources, tools, media } from '../../data/research';
+---
+<Base title="Research" description="Publications, language archives and tools by Richard T. Griscom, focused on languages of the Tanzanian Rift Valley.">
+<section class="band page"><div class="in">
+<h1>Research</h1>
+<p class="lead">My linguistics research centers on under-described languages of northern Tanzania, and on tools that make documenting them faster. I publish as Richard T. Griscom.</p>
+<div class="cols first"><h2>Publications</h2><Refs items={publications} /></div>
+<div class="cols"><h2>Languages</h2><ul class="refs">
+<li><div class="t"><a href="/research/hadza/">Hadza</a></div><div class="m">A language isolate spoken around Lake Eyasi.</div></li>
+<li><div class="t"><a href="/research/asimjeeg-datooga/">Asimjeeg Datooga</a></div><div class="m">A Southern Nilotic variety spoken in four communities.</div></li>
+</ul></div>
+<div class="cols"><h2>Archives and data</h2><Refs items={resources} /></div>
+<div class="cols"><h2>Tools</h2><Refs items={tools} year={false} /></div>
+<div class="cols"><h2>Rift Valley Network</h2><div><p>The <a href="https://riftvalleynetwork.weebly.com/">Rift Valley Network</a> is a group of researchers interested in the linguistic and cultural diversity of the Rift Valley. It maintains the open access <a href="https://riftvalleynetwork.weebly.com/bibliography.html">Rift Valley Bibliography</a> and hosts a <a href="https://www.youtube.com/channel/UC-NMyp4tNdnmBhFn7eOy_Tw/videos">webinar series</a>.</p></div></div>
+<div class="cols"><h2>Interviews and posts</h2><Refs items={media} /></div>
+<div class="cols"><h2>Talks</h2><p><a href="/research/talks/">See all talks, with video and slides</a></p></div>
+</div></section></Base>
+<style>.first{margin-top:36px}</style>

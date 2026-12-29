@@ -1,0 +1,5 @@
+---
+import type { Ref } from '../data/research';
+const { items, year = true } = Astro.props as { items: Ref[]; year?: boolean };
+---
+<ul class="refs">{items.map((r) => <li><div class="t">{r.t}</div><div class="m">{year && `${r.y}. `}{r.m}</div>{r.l && <div class="l">{r.l.map(([n, h]) => <a href={h} aria-label={`${n}: ${r.t}`}>{n}</a>)}</div>}</li>)}</ul>

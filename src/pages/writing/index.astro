@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('writing', (p) => import.meta.env.DEV || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Writing" description="Writing by Tommy Griscom on AI evaluation."><section class="band page"><div class="in"><h1>Writing</h1>
+{posts.length ? <ul class="refs">{posts.map((p) => <li><div class="t"><a href={`/writing/${p.id}/`}>{p.data.title}</a></div><div class="m">{p.data.draft && 'Draft. '}{p.data.summary}</div></li>)}</ul> : <p>Nothing published yet.</p>}
+</div></section></Base>

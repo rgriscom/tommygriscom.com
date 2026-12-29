@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Refs from '../../components/Refs.astro';
+import { talks } from '../../data/research';
+---
+<Base title="Talks" description="Talks by Richard T. Griscom on Hadza, Datooga, fieldwork technology and linguistic metadata.">
+<section class="band page"><div class="in"><p><a href="/research/">Research</a></p><h1>Talks</h1>
+{[2020, 2019].map((y) => <div class="cols"><h2>{y}</h2><Refs items={talks.filter((t) => t.y === y)} year={false} /></div>)}
+</div></section></Base>

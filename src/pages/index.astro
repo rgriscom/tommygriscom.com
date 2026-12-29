@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Annotation from '../components/Annotation.astro';
+import Refs from '../components/Refs.astro';
+import { publications } from '../data/research';
+---
+<Base home description="Tommy Griscom leads AI evaluation at WRITER and is a linguist who has documented languages of Tanzania.">
+<section class="hero">
+<div class="band"><div class="in intro"><h1>I work out whether AI systems are good enough to ship.</h1>
+<p class="lead">I’m Tommy Griscom. I lead AI evaluation at <a href="https://writer.com">WRITER</a>, and I’m a linguist with a PhD and years of research on the languages of Tanzania.</p></div></div>
+<Annotation />
+</section>
+<section class="band page"><div class="in">
+<h2 class="sec">What I work on</h2>
+<div class="cols"><h3>Judges you can trust</h3><div><p>LLMs now grade the output of other LLMs. At WRITER I introduced calibration, which tests LLM judges against human judgments before we rely on their scores.</p></div></div>
+<div class="cols"><h3>Release gates</h3><div><p>I own the test suites used to decide whether agent changes and new models are ready to ship, and I co-develop the evaluation platform they run on.</p></div></div>
+<div class="cols"><h3>QA agents that act like people</h3><div><p>I created autonomous agents that take on the role of an employee, use the product in a real browser and report what breaks, with evidence.</p></div></div>
+<p class="more"><a href="/about/">More about my work</a></p>
+</div></section>
+<section class="ling band"><div class="in split">
+<div><h2>I came to this from language</h2>
+<p>Before AI evaluation I documented Hadza and Asimjeeg Datooga, two languages of northern Tanzania, then trained and evaluated speech recognition models. Fieldwork taught me to ask what a measurement really captures. I still ask it of every eval.</p>
+<p><a href="/research/">Publications, talks and language resources</a></p></div>
+<Refs items={publications.slice(0, 3)} />
+</div></section>
+</Base>
+<style>
+.hero{background:var(--pink);padding-bottom:22px}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(24px,5vw,72px);align-items:end;padding-block:clamp(28px,5vw,64px) clamp(22px,3vw,40px)}
+.intro p{margin:0}.intro a{color:inherit}
+.sec{margin-bottom:.8em}.more{margin:26px 0 0}
+.ling{background:light-dark(#f6f1f5,#1f1a29);padding-block:clamp(36px,5vw,72px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(24px,5vw,80px)}
+.split h2{margin-bottom:.6em}
+@media(max-width:800px){.intro,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
